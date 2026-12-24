@@ -4,7 +4,7 @@ const url=p=>new URL(root+p,location.href).href;
 // animasi pembuka, sekali tiap aplikasi dibuka
 let seen;try{seen=sessionStorage.getItem("splash-afh");sessionStorage.setItem("splash-afh","1")}catch{}
 if(!seen){
- document.body.insertAdjacentHTML("afterbegin",`<div class="splash-afh" aria-hidden="true"><div class="foto" style="background-image:url(${url("assets/images/rumah.jpg")})"></div><i></i><i></i><i></i><img src="${url("assets/images/logo.png")}" alt=""><b>Warga Angsana Forest Hill</b><span>Portal Warga Perumahan</span><em></em></div>`);
+ document.body.insertAdjacentHTML("afterbegin",`<div class="splash" aria-hidden="true"><div class="foto" style="background-image:url(${url("assets/images/rumah.jpg")})"></div><i></i><i></i><i></i><img src="${url("assets/images/logo.png")}" alt=""><b>Warga Angsana Forest Hill</b><span>Portal Warga Perumahan</span><em></em></div>`);
  setTimeout(()=>document.querySelector(".splash")?.remove(),2800);
 }
 // navigasi bawah ala Android
