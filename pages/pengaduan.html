@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pengaduan Warga | Warga Angsana Forest Hill</title>
+<link rel="icon" href="../assets/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#087F5B">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<link rel="stylesheet" href="../css/app.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Warga AFH">
+</head>
+<body data-root="../">
+<script src="../js/app.js"></script>
+<header id="nav"></header>
+<main><div class="head"><div class="c"><h1>Pengaduan Warga</h1><p>Laporkan masalah dan simpan nomor tiketnya.</p></div></div><section class="c"><p class="note">Laporan dikirim ke database pengurus. Riwayat tiket dan foto hanya tersimpan di browser ini; foto tidak ikut terkirim, jadi kirim lewat WhatsApp bila perlu.</p><form id="complaintForm"><label>Kategori<select name="kategori" required><option>Jalan rusak</option><option>Sampah</option><option>Lampu jalan</option><option>Keamanan</option><option>Fasilitas umum</option><option>Keluhan lainnya</option></select></label><label>Lokasi<input name="lokasi" type="text" required></label><label>Deskripsi<textarea name="deskripsi" rows="4" required></textarea></label><label>Foto (opsional)<input name="foto" type="file" accept="image/*"></label><button class="btn">Kirim laporan</button></form></section><section class="c rv"><h2>Riwayat di browser ini</h2><div id="complaints" class="grid"></div></section></main>
+<footer id="footer"></footer>
+<script src="../js/storage.js"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/announcements.js"></script>
+<script src="../js/complaints.js"></script>
+<script src="../js/activities.js"></script>
+<script src="../js/finance.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/perumahan.js"></script>
+</body>
+</html>

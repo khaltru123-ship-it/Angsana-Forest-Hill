@@ -1,0 +1,11 @@
+:root{--p:#087F5B;--d:#064E3B;--s:#10B981;--bg:#F8FAFC;--sf:#fff;--t:#0F172A;--m:#64748B;--l:#E2E8F0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--p);text-decoration:none}img{max-width:100%}
+.c{width:min(1100px,100% - 36px);margin:auto}section.c{padding:36px 0}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px}
+h2{font-size:1.7rem;margin:0 0 14px}h3{margin:0;font-size:1.1rem}
+.muted,cite,small{color:var(--m)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 0}
+.hero img{border-radius:24px}
+.head{background:linear-gradient(135deg,var(--d),var(--p));color:#fff;padding:52px 0}.head p{margin:0}

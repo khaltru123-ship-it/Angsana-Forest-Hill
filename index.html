@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beranda | Warga Angsana Forest Hill</title>
+<link rel="icon" href="assets/images/logo.png?v=afh">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+.logo img{width:46px;border-radius:8px}
+.ajak{display:flex;gap:16px;align-items:center;margin:0 0 18px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#063b2f,#087F5B);color:#fff;box-shadow:0 16px 36px #064e3b55}
+.ajak[hidden]{display:none}
+.ajak img{width:96px;border-radius:14px}
+.ajak b{display:block;font-size:1.15rem;margin-bottom:8px}
+.ajak div>a{display:inline-block;background:#d9f522;color:#063b2f;font-weight:800;padding:13px 20px;border-radius:12px;animation:denyut 2s infinite}
+.ajak small{display:block;margin-top:8px;color:#d1fae5}
+.ajak small a{color:#fff;text-decoration:underline}
+@keyframes denyut{0%{box-shadow:0 0 0 0 #d9f52299}70%,100%{box-shadow:0 0 0 14px #d9f52200}}
+@media(max-width:480px){.ajak{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){.ajak div>a{animation:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#087F5B">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Warga AFH">
+</head>
+<body data-root="">
+<script src="js/app.js"></script>
+<header id="nav"></header>
+<main>
+<div class="c hero">
+  <div>
+    <h1><span id="salam">Halo</span>, Warga Angsana Forest Hill!</h1>
+    <p class="muted">Warga Angsana Forest Hill adalah platform warga Angsana Forest Hill untuk informasi, layanan, pengaduan, keuangan, dan kegiatan. Lebih Dekat, Lebih Terhubung, Lebih Peduli.</p>
+    <div class="ajak" id="ajak">
+      <img src="assets/images/logo.png?v=afh" alt="Logo">
+      <div>
+        <b>Warga Angsana? Yuk gabung!</b>
+        <a href="pages/daftar.html">Daftar sebagai Warga Angsana →</a>
+        <small>Sudah punya akun? <a href="pages/login.html">Masuk</a></small>
+      </div>
+    </div>
+    <a class="btn" href="pages/layanan.html">Jelajahi Layanan</a>
+    <a class="btn alt" href="pages/profil.html">Tentang Lingkungan</a>
+  </div>
+  <img class="rumah" src="assets/images/rumah.jpg" alt="Deretan rumah hijau di perumahan">
+</div>
+<section class="c"><div class="cepat"><a href="pages/menu.html#darurat"><i class="bi bi-telephone-fill"></i>Darurat</a><a href="pages/menu.html#tamu"><i class="bi bi-person-badge-fill"></i>Izin Tamu</a><a href="pages/pengaduan.html"><i class="bi bi-camera-fill"></i>Lapor</a><a href="pages/layanan.html"><i class="bi bi-file-earmark-text-fill"></i>Surat</a><a href="pages/menu.html#iuran"><i class="bi bi-wallet-fill"></i>Iuran</a><a href="pages/menu.html#pasar"><i class="bi bi-shop"></i>Pasar</a><a href="pages/informasi.html"><i class="bi bi-megaphone-fill"></i>Info</a><a href="pages/keuangan.html"><i class="bi bi-cash-stack"></i>Kas</a></div><div id="hariini" class="card"></div></section>
+<section class="c rv"><h2>Warga kita</h2><div id="stats" class="grid"></div></section>
+<section class="c rv"><h2>Pengumuman terbaru</h2><div id="latest" class="grid"></div></section>
+<section class="c rv"><h2>Layanan unggulan</h2><div id="featured" class="grid"></div></section>
+<section class="c rv"><h2>Agenda kegiatan</h2><div id="upcoming" class="grid"></div></section>
+<section class="c rv"><h2>Transparansi keuangan</h2><div id="summary" class="grid"></div><a class="btn alt" href="pages/keuangan.html">Lihat laporan</a></section>
+<section class="c rv"><h2>Kata warga</h2>
+  <div class="grid">
+    <blockquote class="card">“Jadwal kerja bakti sekarang mudah dicek.”<cite>Warga Blok A (contoh)</cite></blockquote>
+    <blockquote class="card">“Laporan lampu jalan punya nomor tiket.”<cite>Warga Blok C (contoh)</cite></blockquote>
+  </div>
+</section>
+</main>
+<footer id="footer"></footer>
+<script src="js/storage.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/announcements.js"></script>
+<script src="js/complaints.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/finance.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// sembunyikan ajakan daftar kalau warga sudah masuk
+if (localStorage.getItem("sb-ynmrurxfufopupmkjozb-auth-token")) {
+  document.getElementById("ajak").hidden = true;
+}
+</script>
+<script src="js/perumahan.js"></script>
+</body>
+</html>
