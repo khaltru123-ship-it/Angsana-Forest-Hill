@@ -2,9 +2,14 @@
 (()=>{
 let SATPAM=CONFIG.satpam||"6281234567890", IURAN=+CONFIG.iuran||75000;
 const buka=(no,t)=>window.open(`https://wa.me/${no}?text=${encodeURIComponent(t)}`,"_blank");
-const jam=new Date().getHours(), hari=new Date().getDay();
+const jam=new Date().getHours();
 if($("#salam"))$("#salam").textContent="Selamat "+(jam<11?"pagi":jam<15?"siang":jam<18?"sore":"malam");
-fill("hariini",`<h3>Hari ini</h3><p>🗑️ Sampah: ${[1,4].includes(hari)?"diangkut hari ini":"diangkut Senin dan Kamis"}<br>🛡️ Ronda malam: Blok ${"ABCD"[hari%4]}</p>`);
+// "Warga kita" dan "Hari ini" diisi dari dashboard admin
+function tampilWarga(){
+ fill("stats",[["people","warga","Warga"],["house","kk","Kepala keluarga"],["grid","blok","Blok"]].map(([i,k,l])=>card(`<i class="bi bi-${i}"></i><b class="big">${esc(CONFIG[k]||"-")}</b>${l}`)).join(""));
+ fill("hariini",`<h3>Hari ini</h3><p>🗑️ Sampah: ${esc(CONFIG.sampah||"belum diisi pengurus")}<br>🛡️ Ronda: ${esc(CONFIG.ronda||"belum diisi pengurus")}</p>${CONFIG.info?`<p>📌 ${esc(CONFIG.info)}</p>`:""}`);
+}
+tampilWarga();
 fill("sos",[["112","exclamation-triangle-fill","Darurat 112"],["110","shield-fill","Polisi"],["113","fire","Damkar"],["119","heart-pulse-fill","Ambulans"],["+"+SATPAM,"person-fill-lock","Satpam"]].map(([n,i,t])=>`<a href="tel:${n}"><i class="bi bi-${i}"></i>${t}</a>`).join(""));
 const tamu=$("#tamuForm");
 if(tamu)tamu.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(tamu));buka(SATPAM,`IZIN TAMU\nNama: ${d.tamu}\nTujuan: ${d.rumah}\nTanggal: ${d.tgl}\nPlat: ${d.plat||"-"}`)};
@@ -21,7 +26,8 @@ SB.call("pengaturan?select=kunci,nilai").then(rows=>{
  if(set.iuran)IURAN=+set.iuran;
  fill("iuranTeks",rp(IURAN));
  if(iu)hitung();
- if(set.info)$("#hariini")?.insertAdjacentHTML("beforeend",`<p>📌 ${esc(set.info)}</p>`);
+ ["warga","kk","blok","sampah","ronda","info"].forEach(k=>CONFIG[k]=set[k]);
+ tampilWarga();
 }).catch(()=>{});
 if(location.hash)setTimeout(()=>$(location.hash)?.scrollIntoView(),300);
 // petunjuk pasang di iPhone
