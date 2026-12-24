@@ -1,4 +1,3 @@
-
 (async()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -13,9 +12,11 @@ const TAB={
   form:input("judul","Judul")+input("kategori","Kategori, mis. Keamanan")+input("tanggal","Tanggal","date")+input("isi","Isi pengumuman","area")},
  transaksi:{judul:"💰 Kas",urut:"tanggal",isi:r=>`<b>${esc(r.uraian)}</b><p>${r.jenis==="masuk"?"➕":"➖"} Rp${Number(r.jumlah).toLocaleString("id-ID")}</p>`,
   form:`<select name="jenis"><option value="masuk">Pemasukan</option><option value="keluar">Pengeluaran</option></select>`+input("uraian","Uraian (tanpa nama warga)")+input("jumlah","Jumlah (Rp)","number")+input("tanggal","Tanggal","date")},
+ agenda:{judul:"📅 Agenda",urut:"tanggal",isi:r=>`<b>${esc(r.judul)}</b><p>${esc(r.keterangan)}</p>`,
+  form:input("judul","Nama kegiatan")+input("tanggal","Tanggal","date")+input("keterangan","Jam dan tempat","area")},
  pengaturan:{judul:"⚙️ Pengaturan"}
 };
-const SET=[["iuran","Iuran per bulan (angka saja)"],["wa","WhatsApp pengurus (62…)"],["satpam","WhatsApp satpam (62…)"],["info","Info singkat di halaman utama"]];
+const SET=[["warga","Warga kita: jumlah warga"],["kk","Warga kita: jumlah kepala keluarga"],["blok","Warga kita: jumlah blok"],["sampah","Hari ini: info sampah"],["ronda","Hari ini: info ronda"],["iuran","Iuran per bulan (angka saja)"],["wa","WhatsApp pengurus (62…)"],["satpam","WhatsApp satpam (62…)"],["info","Hari ini: info tambahan"]];
 let tab="laporan";
 const gagal=e=>msg("Gagal: "+e.message);
 async function buka(k){
